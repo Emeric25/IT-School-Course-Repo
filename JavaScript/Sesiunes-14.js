@@ -22,10 +22,15 @@
      schimbă esteStudent în false și verifică din nou.
    GREȘEALĂ FRECVENTĂ: Scrii esteStudent = true în paranteza lui if: un singur = pune o
      valoare. Pentru comparație folosești ===, iar pentru un boolean e suficient numele
-     variabilei. */
+     variabilei. */ 
 
 let esteStudent = true
 let pretBilet = 40
+
+if (esteStudent === true){
+    console.log ( "Pretul pentru student este " , pretBilet - 20)
+}
+else {console.log ("Pretul pentru adult este " , pretBilet)}
 
 
 /* ===== Exercițiul 2 · SINGUR · 5 min · Mesajul pentru locurile libere =====
@@ -43,7 +48,13 @@ let pretBilet = 40
    GREȘEALĂ FRECVENTĂ: Pui else if înaintea primului if: ordinea contează, JavaScript se
      oprește la primul răspuns adevărat. */
 
-let locuriDisponibile = 3
+let locuriDisponibile = 0
+if (locuriDisponibile === 0 ){
+    console.log('Este plin')
+}else if (locuriDisponibile <=5){
+console.log("Mai sunt " , locuriDisponibile , " libere ")
+} else { console.log( "Locuri libere")}
+
 
 
 /* ===== Exercițiul 3 · GHIDAT · 6 min · Prima funcție: salut =====
@@ -61,7 +72,12 @@ let locuriDisponibile = 3
    GREȘEALĂ FRECVENTĂ: Uiți return: funcția calculează textul, dar nu îl trimite înapoi, iar
      în Output apare undefined. */
 
-
+function salut(nume){
+    return ("Salut " + nume + "!" )
+}
+console.log(salut("Mihai"))
+console.log(salut("Adina"))
+console.log(salut("Diana"))
 /* ===== Exercițiul 4 · SINGUR · 5 min · calculeazaPret(pret, esteStudent) =====
    CE FACI: Scrie funcția calculeazaPret care primește prețul și esteStudent: întoarce
      jumătate din preț pentru student, altfel prețul întreg. Apeleaz-o de două ori și
@@ -78,7 +94,14 @@ let locuriDisponibile = 3
    GREȘEALĂ FRECVENTĂ: Pui else după return fără să ai nevoie: return oprește funcția, deci
      return pret; la final e suficient. */
 
-
+function calculeazaPret (pret,esteStudent){
+    if(esteStudent === true){
+        return pret - 20
+    }
+    else{return pret}
+}
+console.log( "Pret pentru student este  :" + calculeazaPret(40,true) )
+console.log( "Pret pentru student este  :" + calculeazaPret(40,false) )
 /* ===== Exercițiul 5 · GHIDAT · 5 min · Locurile de la 1 la 5 =====
    CE FACI: Afișează „Locul 1”, „Locul 2” ... „Locul 5” cu un for, nu cu cinci linii. Scriem
      împreună cele trei părți din paranteză.
@@ -95,7 +118,10 @@ let locuriDisponibile = 3
    INDICIU: let i = 1 → start · i <= 5 → condiție: cât timp e adevărată se repetă · i++ →
      pas: crește i cu 1 · în interior: console.log("Locul " + i).
    GREȘEALĂ FRECVENTĂ: Scrii i < 5 în loc de i <= 5: bucla se oprește la Locul 4. */
-
+ 
+    for ( let i = 1; i <= 3 ; i++){
+        console.log("locuri libere :" + i)
+    }
 
 /* ===== Exercițiul 6 · SINGUR · 5 min · Totalul pentru 4 bilete =====
    CE FACI: Calculează totalul pentru 4 bilete de student: un for adună prețul fiecărui
@@ -111,7 +137,11 @@ let locuriDisponibile = 3
      bilete: " + total) → după buclă.
    GREȘEALĂ FRECVENTĂ: Pui let total = 0; în interiorul buclei: la fiecare tură total revine
      la 0 și rezultatul e 20. */
-
+let total = 0;
+for (let i = 1 ; i <= 4 ; i ++){
+    total = total +calculeazaPret(30,true)
+}
+console.log("total 4 bilete : " +  total)
 
 /* ===== Exercițiul 7 · GHIDAT · 8 min · Rezervarea biletelor =====
    CE FACI: Scriem împreună funcția rezervaBilete(locuriLibere, cereri): pentru fiecare
@@ -135,6 +165,18 @@ let locuriDisponibile = 3
    GREȘEALĂ FRECVENTĂ: Uiți să scazi locul după confirmare: toate cererile ies „confirmat”,
      chiar dacă locurile s-au terminat. */
 
+function rezervaBilete(locuriLibere,cereri){
+    for (let i = 1; i <= cereri ; i ++){
+        if (locuriLibere >0 ){
+            locuriLibere = locuriLibere - 1;
+            console.log( "Bilet " + i + " : confirmat")
+        }else {
+           console.log( "Bilet " + i + " Plin") 
+        }
+    }
+} 
+
+console.log(rezervaBilete(2, 4))
 
 /* ===== Exercițiul 8 · SINGUR · 4 min · Harta locurilor, cu Copilot =====
    CE FACI: Cere-i lui GitHub Copilot funcția afiseazaHarta(locuriTotale, locuriOcupate):
@@ -156,6 +198,17 @@ let locuriDisponibile = 3
      · dacă nu iese, rescrie comentariul mai precis.
    GREȘEALĂ FRECVENTĂ: Accepți sugestia fără s-o rulezi: Copilot poate greși, de exemplu
      pornește de la 0 în loc de 1. Verifică mereu în Output. */
+// rezolvare cu Copilot: afiseazaHarta(5, 2)
+function afiseazaHarta(locuriTotale, locuriOcupate) {
+    for (let i = 1; i <= locuriTotale; i++) {
+        if (i <= locuriOcupate) {
+            console.log("Locul " + i + ": ocupat");
+        } else {
+            console.log("Locul " + i + ": liber");
+        }
+    }
+}
+console.log(afiseazaHarta(5, 2))    
 
 
 /* ===== TEMĂ DE ACASĂ · Raportul evenimentului tău, într-o funcție =====
@@ -187,3 +240,32 @@ let locuriDisponibile = 3
      raportEveniment("Concert", 100, 100, 35).
    GREȘEALĂ FRECVENTĂ: Pui let total = 0; în interiorul buclei: la fiecare tură total revine
      la 0 și toate rândurile arată același preț. */
+
+     function raportEveniment(nume , locuriTotale, locuriOcupate, pret){
+        let locuriLibere = locuriTotale - locuriOcupate
+        if (locuriLibere === 0){
+            console.log( nume + ": Plin")
+        }
+        else if (locuriLibere <= 5){
+            console.log( nume + " : Ultimele locuri")
+        }
+        else{ nume + locuriLibere}
+        let total = 0
+        for (let i = 1; i <= 3; i++){
+            total = total+pret
+            console.log( "Bilete:" + i + ", total :" + total)
+        }
+
+
+    //     for (let i = 1; i <=5; i++) {
+    //     if (i <= locuriLibere) {
+    //         console.log("Bilete " + i + ":" + nume + pret );
+    //     } else {
+    //         console.log("Bilete " + i + ": Plin");
+    //     }
+    // }
+    //     for ( pret  ; pret <=5 ; pret * 2 ){
+    //         let pret = 0
+    //     }
+     }
+    console.log (raportEveniment("Vama", 4,2 , 20))
