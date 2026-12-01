@@ -241,20 +241,58 @@ console.log(afiseazaHarta(5, 2))
    GREȘEALĂ FRECVENTĂ: Pui let total = 0; în interiorul buclei: la fiecare tură total revine
      la 0 și toate rândurile arată același preț. */
 
-     function raportEveniment(nume , locuriTotale, locuriOcupate, pret){
-        let locuriLibere = locuriTotale - locuriOcupate
-        if (locuriLibere === 0){
-            console.log( nume + ": Plin")
+    function raportEveniment(nume , locuriTotale , locuriOcupate, pret ){
+        let locuriLibere = locuriTotale - locuriOcupate;
+        if(locuriLibere === 0){
+            console.log("plin")
         }
-        else if (locuriLibere <= 5){
-            console.log( nume + " : Ultimele locuri")
+        else if(locuriLibere <= 3){
+            console.log("Ultimele locuri")
         }
-        else{ nume + locuriLibere}
-        let total = 0
-        for (let i = 1; i <= 3; i++){
-            total = total+pret
-            console.log( "Bilete:" + i + ", total :" + total)
+        else{console.log("Locuri libere")}
+        let total= 0;
+        for(let i = 1; i <=3; i++){
+            total = pret + total;
+            console.log("Bilete " + i + ", total : " + total , locuriLibere)
+
         }
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+     
+
+    //  function raportEveniment(nume , locuriTotale, locuriOcupate, pret){
+    //     let locuriLibere = locuriTotale - locuriOcupate
+    //     if (locuriLibere === 0){
+    //         console.log( nume + ": Plin")
+    //     }
+    //     else if (locuriLibere <= 5){
+    //         console.log( nume + " : Ultimele locuri")
+    //     }
+    //     else{ nume + locuriLibere}
+    //     let total = 0
+    //     for (let i = 1; i <= 3; i++){
+    //         total = total+pret
+    //         console.log( "Bilete:" + i + ", total :" + total)
+    //     }
+    //  }
+    console.log (raportEveniment("Vama", 4,4 , 20))
 
 
     //     for (let i = 1; i <=5; i++) {
@@ -267,5 +305,3 @@ console.log(afiseazaHarta(5, 2))
     //     for ( pret  ; pret <=5 ; pret * 2 ){
     //         let pret = 0
     //     }
-     }
-    console.log (raportEveniment("Vama", 4,2 , 20))
